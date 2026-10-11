@@ -10,12 +10,12 @@
     const projectSidebars = {
       'https://fountainhead.site/': [],
       'tasktone.html': [
-        { label: 'Overview',   href: '#overview'   },
-        { label: 'Mission',    href: '#mission'    },
-        { label: 'Pain Points',href: '#painpoints' },
-        { label: 'Decisions',  href: '#decisions'  },
-        { label: 'Form Process',href: '#process'   },
-        { label: 'Reflection', href: '#reflection' },
+        { label: 'Overview',    href: '#overview'    },
+        { label: 'Mission',     href: '#mission'     },
+        { label: 'Pain Points', href: '#painpoints'  },
+        { label: 'Decisions',   href: '#decisions'   },
+        { label: 'Form Process',href: '#process'     },
+        { label: 'Reflection',  href: '#reflection'  },
       ],
       'sasfds.html': [
         { label: 'Overview',   href: '#overview'   },
@@ -51,6 +51,10 @@
   
     const projectOrder = Object.keys(projectSidebars);
     let currentProjectIndex = 0;
+  
+    // Projects that are external sites open in a new tab instead of the lightbox
+    const isExternal = (file) => /^https?:\/\//i.test(file);
+    const openExternal = (url) => window.open(url, '_blank', 'noopener,noreferrer');
   
     const overlay          = document.getElementById('lightbox-overlay');
     const lbClose          = document.getElementById('lightbox-close');
@@ -215,7 +219,15 @@
   
     function goToProject(direction) {
       currentProjectIndex = (currentProjectIndex + direction + projectOrder.length) % projectOrder.length;
-      openProjectLightbox(projectOrder[currentProjectIndex], true);
+      const file = projectOrder[currentProjectIndex];
+  
+      if (isExternal(file)) {
+        // Open the site in a new tab; the lightbox stays on the project you were viewing
+        openExternal(file);
+        return;
+      }
+  
+      openProjectLightbox(file, true);
     }
   
     /* ── Wire up controls ── */
@@ -233,6 +245,12 @@
         const file = card.dataset.project;
         const idx = projectOrder.indexOf(file);
         if (idx !== -1) currentProjectIndex = idx;
+  
+        if (isExternal(file)) {
+          openExternal(file);
+          return;
+        }
+  
         openProjectLightbox(file);
       });
     });
@@ -250,24 +268,24 @@
     });
   
     /* ── Scroll reveal for project cards ── */
-const revealTargets = document.querySelectorAll('.project-card, .section-label');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('revealed');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-revealTargets.forEach(el => {
-  const rect = el.getBoundingClientRect();
-  if (rect.top < window.innerHeight) {
-    // Above the fold — use CSS keyframe load animation
-    el.classList.add('load-reveal');
-  } else {
-    // Below the fold — use existing scroll observer
-    revealObserver.observe(el);
-  }
-});
+    const revealTargets = document.querySelectorAll('.project-card, .section-label');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+  
+    revealTargets.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        // Above the fold — use CSS keyframe load animation
+        el.classList.add('load-reveal');
+      } else {
+        // Below the fold — use existing scroll observer
+        revealObserver.observe(el);
+      }
+    });
   });
