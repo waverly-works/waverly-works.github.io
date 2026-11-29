@@ -99,6 +99,28 @@
 
     @media (max-width: 640px) {
       .projects-section { grid-template-columns: 1fr; }
+
+      /* hero text: fit the phone instead of overflowing the right edge */
+      .hero-text {
+        left: 20px;
+        right: 20px;
+        bottom: 64px;          /* clear of the slider pill */
+        max-width: none;
+      }
+      .hero-sub { font-size: 14px; line-height: 1.5; }
+    }
+
+    /* ── Mobile scene: make the ASCII grid fill the whole hero ──
+       tree.js caps the grid to 20 rows on small screens (perf), which
+       is only ~240px tall, but the hero is at least 300px — so the grass
+       stopped short and floated above the bottom edge. Rather than
+       draw more rows, spread the same 20 rows over the full hero height
+       (and nudge letter-spacing so the 56 columns span the width). */
+    @media (max-width: 699px) {
+      #scene-canvas {
+        line-height: calc(clamp(300px, 55vh, 560px) / 20);
+        letter-spacing: clamp(0px, calc((100vw - 44px) / 56 - 6.6px), 0.4px);
+      }
     }
   </style>
   <link rel="stylesheet" href="shared-ui.css">
@@ -322,13 +344,35 @@
       const slider = document.getElementById('s-time');
       const icon = document.getElementById('s-time-icon');
       if(!slider || !icon) return;
-      function updateIcon(){
+      const pill = slider.closest('.scene-slider');
+
+      // Same sky palette + day/twilight math as tree.js, so the slider
+      // tints itself to match the scene behind it.
+      const NIGHT_TOP=[8,10,28],  NIGHT_BOT=[20,24,48];
+      const DAY_TOP=[58,123,213], DAY_BOT=[140,185,235];
+      const TWI_TOP=[110,65,110], TWI_BOT=[255,140,90];
+      const lerp = (a,b,t) => a.map((v,i) => Math.round(v + (b[i]-v)*t));
+      const clamp01 = v => Math.max(0, Math.min(1, v));
+
+      function updateSlider(){
         const v = parseFloat(slider.value);
         // rough day window matches the sunrise/sunset split in tree.js
         icon.textContent = (v > 20 && v < 80) ? '☀️' : '🌙';
+
+        const TIME = (v / 100) % 1;
+        const L = clamp01(0.5 * (1 + Math.cos(2 * Math.PI * (TIME - 0.5))));
+        const W = clamp01(1 - Math.abs(2 * L - 1));
+        let top = lerp(NIGHT_TOP, DAY_TOP, L); top = lerp(top, TWI_TOP, W * 0.55);
+        let bot = lerp(NIGHT_BOT, DAY_BOT, L); bot = lerp(bot, TWI_BOT, W * 0.65);
+        const fill = lerp(bot, [255,255,255], 0.3);
+
+        if(pill){
+          pill.style.setProperty('--slider-bg',   `rgba(${top.join(',')},0.6)`);
+          pill.style.setProperty('--slider-fill', `rgb(${fill.join(',')})`);
+        }
       }
-      slider.addEventListener('input', updateIcon);
-      updateIcon();
+      slider.addEventListener('input', updateSlider);
+      updateSlider();
     })();
   </script>
 

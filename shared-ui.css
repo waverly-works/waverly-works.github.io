@@ -191,7 +191,7 @@
     height: var(--slider-h);
     padding: 0 16px 0 8px;
     box-sizing: border-box;
-    background: rgba(255, 255, 255, 0.22);
+    background: var(--slider-bg, rgba(255, 255, 255, 0.22));
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.38);
@@ -227,14 +227,14 @@
     height: 6px;
     border-radius: 999px;
     background: linear-gradient(to right,
-      rgba(255, 191, 94, 0.95) 0%, rgba(255, 191, 94, 0.95) var(--pct, 50%),
+      var(--slider-fill, rgba(255, 191, 94, 0.95)) 0%, var(--slider-fill, rgba(255, 191, 94, 0.95)) var(--pct, 50%),
       rgba(255, 255, 255, 0.35) var(--pct, 50%), rgba(255, 255, 255, 0.35) 100%);
   }
   .scene-slider__input::-moz-range-track {
     height: 6px;
     border-radius: 999px;
     background: linear-gradient(to right,
-      rgba(255, 191, 94, 0.95) 0%, rgba(255, 191, 94, 0.95) var(--pct, 50%),
+      var(--slider-fill, rgba(255, 191, 94, 0.95)) 0%, var(--slider-fill, rgba(255, 191, 94, 0.95)) var(--pct, 50%),
       rgba(255, 255, 255, 0.35) var(--pct, 50%), rgba(255, 255, 255, 0.35) 100%);
   }
   .scene-slider__input::-webkit-slider-thumb {
@@ -260,4 +260,18 @@
   @media (max-width: 640px) {
     :root { --slider-w: 160px; --slider-h: 34px; }
     .scene-slider { bottom: 12px; right: 12px; }
+  }
+  
+  /* ── HERO TEXT ON MOBILE ──────────────────────────────────────────
+     The about/explore hero text was positioned with left:50px and a
+     460px max-width, which is wider than a phone's hero, so the right
+     side got clipped. Pin it to the hero's width instead. */
+  @media (max-width: 640px) {
+    .bio-hero-text,
+    .archive-hero-text {
+      left: 20px;
+      top: 8rem;               /* keeps clear of the slider pill at the bottom */
+      width: calc(100% - 40px);
+      max-width: none;
+    }
   }

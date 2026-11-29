@@ -242,8 +242,10 @@
         const coreRgb = lerpRgb([255, 205, 90], [255, 250, 225], power * 0.6);
         const rimRgb = [255, 165, 40];
         const rayRgb = [255, 195, 70];
-        const rayReach = R + 1.5 + power * 7;
-        const rayDensity = 0.2 + power * 0.55;
+        // Rays grow a lot with brightness: ~2.5 cells of reach at the low
+        // end up to ~14 at full power, and get denser as they grow.
+        const rayReach = R + 1.5 + Math.pow(power, 0.85) * 13;
+        const rayDensity = 0.25 + power * 0.6;
         const asp = 0.52;
         const span = Math.ceil(rayReach / asp) + 1;
         for (let dy = -Math.ceil(rayReach) - 1; dy <= Math.ceil(rayReach) + 1; dy++) {
@@ -257,8 +259,12 @@
             } else if (dist < R + 0.25) {
               set(px, py, "o", rimRgb);
             } else if (dist < rayReach && Math.random() < rayDensity * (1 - dist / rayReach)) {
+              // chunkier characters near the sun, finer ones toward the tips,
+              // so longer rays read as bigger rather than just sparser
+              const frac = (dist - R) / (rayReach - R);
+              const set_ = frac < 0.35 ? ["*", "+", "*", "x"] : frac < 0.7 ? ["'", "`", "*", ":"] : [".", "`", "'", "."];
               const ci = Math.abs(px * 7 + py * 11 + Math.floor(t)) % 4;
-              set(px, py, [".", "`", "'", "*"][ci], rayRgb);
+              set(px, py, set_[ci], rayRgb);
             }
           }
         }
