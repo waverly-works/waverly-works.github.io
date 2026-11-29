@@ -61,10 +61,24 @@
   }
   
   .page-topbar .contact-pill {
+    display: inline-block;
+    color: var(--text);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--sans);
     font-size: 13px;
+    font-weight: 500;
     line-height: 1;
     padding: 9px 18px;
     white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: all;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .page-topbar .contact-pill:hover {
+    transform: scale(1.03);
   }
   
   /* Mobile: row 1 = theme toggle + contact, row 2 = full-width nav */
