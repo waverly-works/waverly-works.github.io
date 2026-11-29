@@ -81,6 +81,83 @@
     transform: scale(1.03);
   }
   
+  /* ── CONTACT DROPDOWN ─────────────────────────────────────────────
+     Same pattern as the about-page dropdowns: a trigger and a panel
+     that both get `.active`, with a chevron (.dropdown-icon) that
+     rotates 180° when open. */
+  .page-topbar .contact-menu {
+    grid-area: contact;
+    justify-self: end;
+    position: relative;
+  }
+  
+  .page-topbar .contact-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  
+  .contact-toggle .dropdown-icon,
+  .leadership-header .dropdown-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    color: var(--text);
+    opacity: 0.6;
+    transition: transform 0.3s;
+  }
+  .contact-toggle.active .dropdown-icon { transform: rotate(180deg); }
+  
+  .contact-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 110;
+    min-width: 210px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.25s ease, visibility 0.2s;
+  }
+  .contact-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  body.dark-mode .contact-dropdown {
+    background: #1a1918;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  }
+  
+  .contact-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .contact-dropdown a:hover { background: var(--card-bg); }
+  .contact-dropdown a svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  
   /* Mobile: row 1 = theme toggle + contact, row 2 = full-width nav */
   @media (max-width: 640px) {
     .page-topbar {

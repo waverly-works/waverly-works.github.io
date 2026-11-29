@@ -11,7 +11,36 @@
       update();
       slider.addEventListener("input", update);
     }
+    /* Contact dropdown: toggle `.active` on trigger + panel (same pattern
+       as the about-page .leadership-header / .leadership-content). */
+    function setupContactMenu() {
+      const menu = document.querySelector(".contact-menu");
+      if (!menu) return;
+      const toggle = menu.querySelector(".contact-toggle");
+      const panel = menu.querySelector(".contact-dropdown");
+      if (!toggle || !panel) return;
+  
+      function setOpen(open) {
+        toggle.classList.toggle("active", open);
+        panel.classList.toggle("active", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+  
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!panel.classList.contains("active"));
+      });
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+      panel.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    }
+  
     function init() {
+      setupContactMenu();
       document.querySelectorAll(".scene-slider__input").forEach(bind);
       // sliders created later by exploreday.js / aboutday.js
       new MutationObserver(() => {
