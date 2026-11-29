@@ -9,20 +9,8 @@
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    /* ── Nav bar now lives above the hero, in normal flow, on the page background ── */
-    .page-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 22px;
-      gap: 12px;
-    }
-
-    /* This scopes tab-nav to sit inline here instead of using styles.css's
-       position:fixed top-right placement, since it now lives in normal flow. */
-    .page-topbar .tab-nav {
-      position: static;
-    }
+    /* Header (.page-topbar, .tab-nav, .contact-pill) and the hero slider
+       (.scene-slider) now live in shared-ui.css so all three pages match. */
 
     /* ── Hero module now matches the project grid's width/padding ── */
     .hero-container {
@@ -69,25 +57,6 @@
       );
     }
 
-    .contact-pill {
-      pointer-events: all;
-      color: var(--text);
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 20px;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.2s;
-      white-space: nowrap;
-    }
-    .contact-pill:hover {
-      transform: scale(1.03);
-    }
-
     .hero-text {
       position: absolute;
       left: 50px;
@@ -117,84 +86,6 @@
       text-shadow: 0 1px 8px rgba(20, 18, 56, 0.35);
     }
 
-    .hero-sliders {
-      position: absolute;
-      bottom: 20px;
-      right: 20px;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: clamp(200px, 24vw, 300px);
-    }
-
-    .slider-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.22);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.38);
-      border-radius: 999px;
-      padding: 6px 16px 6px 6px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
-    }
-
-    .slider-icon {
-      font-size: 16px;
-      width: 26px;
-      height: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      line-height: 1;
-      opacity: 0.9;
-    }
-
-    input[type=range].season-range {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: linear-gradient(to right,
-        rgba(120,60,180,0.88) 0%,
-        rgba(255,150,50,0.88) 25%,
-        rgba(255,225,90,0.9) 50%,
-        rgba(255,150,50,0.88) 75%,
-        rgba(120,60,180,0.88) 100%);
-      outline: none;
-      cursor: pointer;
-    }
-    input[type=range].season-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 1px 5px rgba(0,0,0,0.22);
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-    input[type=range].season-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
-    input[type=range].season-range::-moz-range-thumb {
-      width: 16px; height: 16px;
-      border-radius: 50%; background: #fff; border: none;
-    }
-    input[type=range].season-range::-moz-range-track {
-      height: 6px;
-      border-radius: 999px;
-      background: linear-gradient(to right,
-        rgba(32, 28, 78, 0.88) 100%,
-        rgba(120,60,180,0.88) 80%,
-        rgba(255,150,50,0.88) 25%,
-        rgba(255,225,90,0.9) 50%,
-        rgba(255,150,50,0.88) 75%,
-        rgba(120,60,180,0.88) 80%,
-        rgba(32, 28, 78, 0.88) 100%);
-    }
-
     .below-hero { padding: 28px 22px 0; }
     nav.tab-nav.standalone { display: none; }
 
@@ -208,9 +99,9 @@
 
     @media (max-width: 640px) {
       .projects-section { grid-template-columns: 1fr; }
-      .page-topbar { flex-wrap: wrap; }
     }
   </style>
+  <link rel="stylesheet" href="shared-ui.css">
 </head>
 <body>
 
@@ -240,11 +131,9 @@
         <div class="hero-sub">I design systems for people navigating complexity, interview to have understanding + empathy, & code to prototype what I mean.<br><br>Recently dabbling in: human-computer interaction & computer vision 🔍</div>
       </div>
 
-      <div class="hero-sliders">
-        <div class="slider-pill">
-          <span class="slider-icon" id="s-time-icon">☀️</span>
-          <input type="range" class="season-range" id="s-time" min="0" max="100" value="50">
-        </div>
+      <div class="scene-slider">
+        <span class="scene-slider__icon" id="s-time-icon">☀️</span>
+        <input type="range" class="scene-slider__input" id="s-time" min="0" max="100" value="50" aria-label="Time of day">
       </div>
     </div>
   </div>
@@ -407,6 +296,7 @@
   <script src="sidebar.js"></script>
   <script src="index.js"></script>
   <script src="tree.js"></script>
+  <script src="shared-ui.js"></script>
   <script>
     // Swap the slider icon between sun/moon as it crosses day/night
     (function(){

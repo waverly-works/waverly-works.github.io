@@ -1,5 +1,5 @@
 /* ============================================================
-   explore.js
+   exploreday.js
    A fixed night scene (dark navy sky) with a MOON PHASE slider:
      left   = crescent moon
      middle = half moon
@@ -7,8 +7,8 @@
 
    Simplified: no trees, no grass — just the sky, a light star
    sprinkle, and the moon itself, floating in the upper-right
-   portion of the hero. The phase slider is a small fixed-width
-   pill in the bottom-right corner.
+   portion of the hero. The phase slider uses the shared
+   .scene-slider pill from shared-ui.css (same as index + about).
 
    Also mirrors tree.js's cursor-avoidance "float" effect: characters
    near the mouse drift away from it, then ease back to their original
@@ -28,12 +28,12 @@
       canvas.className = "ascii-hero__canvas";
       hero.insertBefore(canvas, hero.firstChild);
 
-      // phase slider (bottom right, compact pill)
+      // phase slider — shared pill styled by shared-ui.css
       const sliderWrap = document.createElement("div");
-      sliderWrap.className = "ascii-hero__slider-wrap";
+      sliderWrap.className = "scene-slider";
       sliderWrap.innerHTML =
-        '<span class="ascii-hero__slider-icon">🌙</span>' +
-        '<input type="range" id="moonPhase" class="ascii-hero__slider" min="0" max="100" value="50" aria-label="Moon phase" style="width:130px !important;max-width:130px !important;">';
+        '<span class="scene-slider__icon">🌙</span>' +
+        '<input type="range" id="moonPhase" class="scene-slider__input" min="0" max="100" value="50" aria-label="Moon phase">';
       hero.appendChild(sliderWrap);
 
       runScene(canvas, document.getElementById("moonPhase"), hero);
@@ -44,13 +44,9 @@
       const style = document.createElement("style");
       style.id = "ascii-hero-styles";
       style.textContent = `
-        .ascii-hero-frame{position:relative;overflow:hidden;border-radius:28px;min-height:360px;}
+        .ascii-hero-frame{position:relative;overflow:hidden;min-height:360px;}
         .ascii-hero-frame > .ascii-hero__canvas{position:absolute;inset:0;font-family:'DM Mono',monospace;font-size:11px;line-height:1.1;white-space:pre;overflow:hidden;z-index:0;pointer-events:none;}
-        .ascii-hero-frame > *:not(.ascii-hero__canvas){position:relative;z-index:1;}
-        .ascii-hero__slider-wrap{position:absolute !important;bottom:16px !important;right:16px !important;top:auto !important;left:auto !important;z-index:2;display:inline-flex !important;width:auto !important;flex:none !important;align-items:center;gap:8px;background:rgba(255,255,255,0.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 14px;border-radius:999px;}
-        .ascii-hero__slider-icon{font-size:14px;line-height:1;flex-shrink:0;}
-        .ascii-hero__slider{width:130px !important;max-width:130px !important;flex:none !important;accent-color:#dfe6ef;cursor:pointer;}
-        @media (max-width:768px){ .ascii-hero__slider{width:100px !important;max-width:100px !important;} }
+        .ascii-hero-frame > *:not(.ascii-hero__canvas):not(.scene-slider){position:relative;z-index:1;}
       `;
       document.head.appendChild(style);
     }

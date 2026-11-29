@@ -1,0 +1,161 @@
+/* ════════════════════════════════════════════════════════════════
+   shared-ui.css — header + hero slider, identical on every page.
+   Load AFTER each page's own CSS (and styles.css).
+   ════════════════════════════════════════════════════════════════ */
+
+   :root {
+    --slider-w: 190px;
+    --slider-h: 38px;
+  }
+  
+  /* ── HEADER ───────────────────────────────────────────────────── */
+  .page-topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "mode nav contact";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 16px 22px;
+    width: 100%;
+  }
+  
+  .page-topbar .mode-toggle-bar { grid-area: mode; }
+  .page-topbar .contact-pill    { grid-area: contact; }
+  
+  .page-topbar .tab-nav {
+    grid-area: nav;
+    justify-self: center;
+    position: static;               /* beats styles.css fixed top-right */
+    top: auto; right: auto;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    background: rgba(200, 200, 200, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  body.dark-mode .page-topbar .tab-nav {
+    background: rgba(40, 40, 40, 0.55);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  
+  .page-topbar .tab {
+    font-size: 13px;
+    padding: 5px 14px;
+    white-space: nowrap;
+    text-align: center;
+  }
+  
+  .page-topbar .contact-pill {
+    font-size: 13px;
+    line-height: 1;
+    padding: 9px 18px;
+    white-space: nowrap;
+  }
+  
+  /* Mobile: row 1 = theme toggle + contact, row 2 = full-width nav */
+  @media (max-width: 640px) {
+    .page-topbar {
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        "mode contact"
+        "nav  nav";
+      padding: 12px 16px;
+    }
+    .page-topbar .contact-pill { justify-self: end; font-size: 12px; padding: 8px 14px; }
+    .page-topbar .tab-nav { justify-self: stretch; }
+    .page-topbar .tab { flex: 1; font-size: 12px; padding: 6px 4px; }
+  }
+  
+  @media (max-width: 380px) {
+    .page-topbar .tab { font-size: 11px; }
+  }
+  
+  /* ── HERO SLIDER (same pill on index, explore, about) ─────────── */
+  .scene-slider {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    top: auto;
+    left: auto;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: var(--slider-w);
+    height: var(--slider-h);
+    padding: 0 16px 0 8px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  }
+  
+  .scene-slider__icon {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1;
+  }
+  
+  .scene-slider__input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .scene-slider__input::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right,
+      rgba(255, 191, 94, 0.95) 0%, rgba(255, 191, 94, 0.95) var(--pct, 50%),
+      rgba(255, 255, 255, 0.35) var(--pct, 50%), rgba(255, 255, 255, 0.35) 100%);
+  }
+  .scene-slider__input::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right,
+      rgba(255, 191, 94, 0.95) 0%, rgba(255, 191, 94, 0.95) var(--pct, 50%),
+      rgba(255, 255, 255, 0.35) var(--pct, 50%), rgba(255, 255, 255, 0.35) 100%);
+  }
+  .scene-slider__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+  }
+  .scene-slider__input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+  }
+  
+  @media (max-width: 640px) {
+    :root { --slider-w: 160px; --slider-h: 34px; }
+    .scene-slider { bottom: 12px; right: 12px; }
+  }

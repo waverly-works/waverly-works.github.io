@@ -6,10 +6,10 @@
 
    Simplified: no trees, no grass — just the sky, a faint sparkle,
    and the sun itself, floating in the upper-right portion of the
-   hero. The power slider is a small fixed-width pill in the
-   bottom-right corner.
+   hero. The power slider uses the shared .scene-slider pill from
+   shared-ui.css (same as index + explore).
 
-   This mirrors explore.js: the hero markup (.bio-hero > .bio-hero-text)
+   This mirrors exploreday.js: the hero markup (.bio-hero > .bio-hero-text)
    already exists statically in the HTML, so this script just decorates
    the existing .bio-hero in place — it does NOT build its own wrapper.
 
@@ -32,28 +32,14 @@
       hero.insertBefore(canvas, hero.firstChild);
 
       const sliderWrap = document.createElement("div");
-      sliderWrap.className = "ascii-hero__slider-wrap";
+      sliderWrap.className = "scene-slider";
       sliderWrap.innerHTML =
-        '<span class="ascii-hero__slider-icon">☀️</span>' +
-        '<input type="range" id="sunPower" class="ascii-hero__slider" min="0" max="100" value="50" aria-label="Sun power" style="width:130px !important;max-width:130px !important;">';
+        '<span class="scene-slider__icon">☀️</span>' +
+        '<input type="range" id="sunPower" class="scene-slider__input" min="0" max="100" value="50" aria-label="Sun power">';
       hero.appendChild(sliderWrap);
 
       const powerSlider = document.getElementById("sunPower");
-      setupSliderFill(powerSlider);
       runScene(canvas, powerSlider, hero);
-    }
-
-    function setupSliderFill(slider) {
-      if (!slider) return;
-      function update() {
-        const min = parseFloat(slider.min) || 0;
-        const max = parseFloat(slider.max) || 100;
-        const val = parseFloat(slider.value);
-        const pct = ((val - min) / (max - min)) * 100;
-        slider.style.setProperty("--pct", pct + "%");
-      }
-      update();
-      slider.addEventListener("input", update);
     }
 
     function injectStyles() {
@@ -63,65 +49,7 @@
       style.textContent = `
         .ascii-hero-frame{position:relative;overflow:hidden;border-radius:14px;min-height:360px;}
         .ascii-hero-frame > .ascii-hero__canvas{position:absolute;inset:0;font-family:'DM Mono',monospace;font-size:11px;line-height:1.1;white-space:pre;overflow:hidden;z-index:0;pointer-events:none;}
-        .ascii-hero-frame > *:not(.ascii-hero__canvas){position:relative;z-index:1;}
-        .ascii-hero__slider-wrap{position:absolute !important;bottom:16px !important;right:16px !important;top:auto !important;left:auto !important;z-index:2;display:inline-flex !important;width:auto !important;flex:none !important;align-items:center;gap:8px;background:rgba(255,255,255,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 14px;border-radius:999px;}
-        .ascii-hero__slider-icon{font-size:14px;line-height:1;flex-shrink:0;}
-
-        .ascii-hero__slider{
-          width:130px !important;
-          max-width:130px !important;
-          flex:none !important;
-          cursor:pointer;
-          -webkit-appearance:none;
-          appearance:none;
-          background:transparent;
-          height:16px;
-          margin:0;
-          padding:0;
-          display:block;
-        }
-        .ascii-hero__slider::-webkit-slider-runnable-track{
-          height:6px;
-          border-radius:999px;
-          background: linear-gradient(
-            to right,
-            rgba(255, 191, 94, 0.45) 0%,
-            rgba(255, 191, 94, 0.45) var(--pct, 50%),
-            rgba(255, 255, 255, 0.25) var(--pct, 50%),
-            rgba(255, 255, 255, 0.25) 100%
-          );
-        }
-        .ascii-hero__slider::-moz-range-track{
-          height:6px;
-          border-radius:999px;
-          background: linear-gradient(
-            to right,
-            rgba(255, 191, 94, 0.45) 0%,
-            rgba(255, 191, 94, 0.45) var(--pct, 50%),
-            rgba(255, 255, 255, 0.25) var(--pct, 50%),
-            rgba(255, 255, 255, 0.25) 100%
-          );
-        }
-        .ascii-hero__slider::-webkit-slider-thumb{
-          -webkit-appearance:none;
-          appearance:none;
-          width:16px;
-          height:16px;
-          border-radius:50%;
-          background:#ffbf5e;
-          margin-top:-5px;
-          cursor:pointer;
-        }
-        .ascii-hero__slider::-moz-range-thumb{
-          width:16px;
-          height:16px;
-          border:none;
-          border-radius:50%;
-          background:#ffbf5e;
-          cursor:pointer;
-        }
-
-        @media (max-width:768px){ .ascii-hero__slider{width:100px !important;max-width:100px !important;} }
+        .ascii-hero-frame > *:not(.ascii-hero__canvas):not(.scene-slider){position:relative;z-index:1;}
       `;
       document.head.appendChild(style);
     }
