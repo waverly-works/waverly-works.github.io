@@ -18,6 +18,17 @@
     row-gap: 10px;
     padding: 16px 22px;
     width: 100%;
+  
+    /* sticky: stays pinned to the top while the page scrolls */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg, rgba(238, 236, 232, 0.88));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  body.dark-mode .page-topbar {
+    background: var(--header-bg, rgba(17, 17, 16, 0.88));
   }
   
   .page-topbar .mode-toggle-bar { grid-area: mode; }
