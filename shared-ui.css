@@ -262,6 +262,27 @@
     .scene-slider { bottom: 12px; right: 12px; }
   }
   
+  /* ── HERO TEXT: no separate fade-in ──────────────────────────────
+     styles.css gives every .bio-section its own delayed fade-up
+     (opacity:0 → 1 after 0.45s). On the about page the hero text sits
+     inside a .bio-section, so it popped in after the hero had already
+     faded in. Explore/index have no such wrapper, so they don't. Turn it
+     off here so the text appears together with its hero. */
+  .bio-hero .bio-section {
+    opacity: 1;
+    animation: none;
+  }
+  
+  /* No fade-in on any page's hero banner (about + explore both started
+     at opacity:0 with a fade-up; index never had one). */
+  .bio-hero,
+  .archive-hero,
+  .hero-wrap {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  
   /* ── HERO TEXT ON MOBILE ──────────────────────────────────────────
      The about/explore hero text was positioned with left:50px and a
      460px max-width, which is wider than a phone's hero, so the right
